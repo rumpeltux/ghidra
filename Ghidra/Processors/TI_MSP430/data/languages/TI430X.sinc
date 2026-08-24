@@ -333,14 +333,14 @@ macro setsubflags(ans, in1, in2)
 PUSHAR0:					is ctx_count=0 {}
 PUSHAR0:					is ctx_mreg=0x0 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = inst_start & 0xFFFFF;
+	*[RAM]:4 SP = inst_start;
 }
 
 PUSHAR1:					is ctx_count=0 {}
 PUSHAR1:					is PUSHAR0 {build PUSHAR0;}
 PUSHAR1:					is ctx_mreg=0x1 & PUSHAR0 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = SP & 0xFFFF;
+	*[RAM]:4 SP = SP;
 	build PUSHAR0;
 }
 
@@ -348,7 +348,7 @@ PUSHAR2:					is ctx_count=0 {}
 PUSHAR2:					is PUSHAR1 {build PUSHAR1;}
 PUSHAR2:					is ctx_mreg=0x2 & PUSHAR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = SR & 0xFFFF;
+	*[RAM]:4 SP = SR;
 	build PUSHAR1;
 }
 
@@ -356,7 +356,7 @@ PUSHAR3:					is ctx_count=0 {}
 PUSHAR3:					is PUSHAR2 {build PUSHAR2;}
 PUSHAR3:					is ctx_mreg=0x3 & PUSHAR2 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R3 & 0xFFFFF;
+	*[RAM]:4 SP = R3;
 	build PUSHAR2;
 }
 
@@ -364,7 +364,7 @@ PUSHAR4:					is ctx_count=0 {}
 PUSHAR4:					is PUSHAR3 {build PUSHAR3;}
 PUSHAR4:					is ctx_mreg=0x4 & PUSHAR3 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R4 & 0xFFFFF;
+	*[RAM]:4 SP = R4;
 	build PUSHAR3;
 }
 
@@ -372,7 +372,7 @@ PUSHAR5:					is ctx_count=0 {}
 PUSHAR5:					is PUSHAR4 {build PUSHAR4;}
 PUSHAR5:					is ctx_mreg=0x5 & PUSHAR4 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R5 & 0xFFFFF;
+	*[RAM]:4 SP = R5;
 	build PUSHAR4;
 }
 
@@ -380,7 +380,7 @@ PUSHAR6:					is ctx_count=0 {}
 PUSHAR6:					is PUSHAR5 {build PUSHAR5;}
 PUSHAR6:					is ctx_mreg=0x6 & PUSHAR5 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R6 & 0xFFFFF;
+	*[RAM]:4 SP = R6;
 	build PUSHAR5;
 }
 
@@ -388,7 +388,7 @@ PUSHAR7:					is ctx_count=0 {}
 PUSHAR7:					is PUSHAR6 {build PUSHAR6;}
 PUSHAR7:					is ctx_mreg=0x7 & PUSHAR6 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R7 & 0xFFFFF;
+	*[RAM]:4 SP = R7;
 	build PUSHAR6;
 }
 
@@ -396,7 +396,7 @@ PUSHAR8:					is ctx_count=0 {}
 PUSHAR8:					is PUSHAR7 {build PUSHAR7;}
 PUSHAR8:					is ctx_mreg=0x8 & PUSHAR7 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R8 & 0xFFFFF;
+	*[RAM]:4 SP = R8;
 	build PUSHAR7;
 }
 
@@ -404,7 +404,7 @@ PUSHAR9:					is ctx_count=0 {}
 PUSHAR9:					is PUSHAR8 {build PUSHAR8;}
 PUSHAR9:					is ctx_mreg=0x9 & PUSHAR8 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R9 & 0xFFFFF;
+	*[RAM]:4 SP = R9;
 	build PUSHAR8;
 }
 
@@ -412,7 +412,7 @@ PUSHAR10:					is ctx_count=0 {}
 PUSHAR10:					is PUSHAR9 {build PUSHAR9;}
 PUSHAR10:					is ctx_mreg=0xA & PUSHAR9 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R10 & 0xFFFFF;
+	*[RAM]:4 SP = R10;
 	build PUSHAR9;
 }
 
@@ -420,7 +420,7 @@ PUSHAR11:					is ctx_count=0 {}
 PUSHAR11:					is PUSHAR10 {build PUSHAR10;}
 PUSHAR11:					is ctx_mreg=0xB & PUSHAR10 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R11 & 0xFFFFF;
+	*[RAM]:4 SP = R11;
 	build PUSHAR10;
 }
 
@@ -428,7 +428,7 @@ PUSHAR12:					is ctx_count=0 {}
 PUSHAR12:					is PUSHAR11 {build PUSHAR11;}
 PUSHAR12:					is ctx_mreg=0xC & PUSHAR11 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R12 & 0xFFFFF;
+	*[RAM]:4 SP = R12;
 	build PUSHAR11;
 }
 
@@ -436,7 +436,7 @@ PUSHAR13:					is ctx_count=0 {}
 PUSHAR13:					is PUSHAR12 {build PUSHAR12;}
 PUSHAR13:					is ctx_mreg=0xD & PUSHAR12 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R13 & 0xFFFFF;
+	*[RAM]:4 SP = R13;
 	build PUSHAR12;
 }
 
@@ -444,14 +444,14 @@ PUSHAR14:					is ctx_count=0 {}
 PUSHAR14:					is PUSHAR13 {build PUSHAR13;}
 PUSHAR14:					is ctx_mreg=0xE & PUSHAR13 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R14 & 0xFFFFF;
+	*[RAM]:4 SP = R14;
 	build PUSHAR13;
 }
 
 PUSHAR15:					is PUSHAR14 {build PUSHAR14;}
 PUSHAR15:					is ctx_mreg=0xF & PUSHAR14 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg-1;] {
 	SP = SP - 4;
-	*[RAM]:4 SP = R15 & 0xFFFFF;
+	*[RAM]:4 SP = R15;
 	build PUSHAR14;
 }
 
@@ -583,7 +583,6 @@ PUSHWR15:					is ctx_mreg=0xF & PUSHWR14 [ctx_count=ctx_count-1; ctx_mreg=ctx_mr
 POPAR15:					is ctx_count=0 {}
 POPAR15:					is ctx_mreg=0xF {
 	R15 = *[RAM]:4 SP;
-	R15 = sext(R15[0,20]);
 	SP = SP + 4;	
 }
 
@@ -591,7 +590,6 @@ POPAR14:					is ctx_count=0 {}
 POPAR14:					is  POPAR15 {build POPAR15;}
 POPAR14:					is ctx_mreg=0xE & POPAR15 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {	
 	R14 = *[RAM]:4 SP;
-	R14 = sext(R14[0,20]);
 	SP = SP + 4;
 	build POPAR15;
 }
@@ -600,7 +598,6 @@ POPAR13:					is ctx_count=0 {}
 POPAR13:					is  POPAR14 {build POPAR14;}
 POPAR13:					is ctx_mreg=0xD & POPAR14 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	R13 = *[RAM]:4 SP;
-	R13 = sext(R13[0,20]);
 	SP = SP + 4;
 	build POPAR14;
 }
@@ -609,7 +606,6 @@ POPAR12:					is ctx_count=0 {}
 POPAR12:					is  POPAR13 {build POPAR13;}
 POPAR12:					is ctx_mreg=0xC & POPAR13 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	R12 = *[RAM]:4 SP;
-	R12 = sext(R12[0,20]);
 	SP = SP + 4;
 	build POPAR13;
 }
@@ -618,7 +614,6 @@ POPAR11:					is ctx_count=0 {}
 POPAR11:					is  POPAR12 {build POPAR12;}
 POPAR11:					is ctx_mreg=0xB & POPAR12 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	R11 = *[RAM]:4 SP;
-	R11 = sext(R11[0,20]);
 	SP = SP + 4;
 	build POPAR12;
 }
@@ -627,7 +622,6 @@ POPAR10:					is ctx_count=0 {}
 POPAR10:					is  POPAR11 {build POPAR11;}
 POPAR10:					is ctx_mreg=0xA & POPAR11 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	R10 = *[RAM]:4 SP;
-	R10 = sext(R10[0,20]);
 	SP = SP + 4;
 	build POPAR11;
 }
@@ -636,7 +630,6 @@ POPAR9:						is ctx_count=0 {}
 POPAR9:						is  POPAR10 {build POPAR10;}
 POPAR9:						is ctx_mreg=0x9 & POPAR10 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	R9 = *[RAM]:4 SP;
-	R9 = sext(R9[0,20]);
 	SP = SP + 4;
 	build POPAR10;
 }
@@ -645,7 +638,6 @@ POPAR8:						is ctx_count=0 {}
 POPAR8:						is  POPAR9 {build POPAR9;}
 POPAR8:						is ctx_mreg=0x8 & POPAR9 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	R8 = *[RAM]:4 SP;
-	R8 = sext(R8[0,20]);
 	SP = SP + 4;
 	build POPAR9;
 }
@@ -654,7 +646,6 @@ POPAR7:						is ctx_count=0 {}
 POPAR7:						is  POPAR8 {build POPAR8;}
 POPAR7:						is ctx_mreg=0x7 & POPAR8 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	R7 = *[RAM]:4 SP;
-	R7 = sext(R7[0,20]);
 	SP = SP + 4;
 	build POPAR8;
 }
@@ -663,7 +654,6 @@ POPAR6:						is ctx_count=0 {}
 POPAR6:						is  POPAR7 {build POPAR7;}
 POPAR6:						is ctx_mreg=0x6 & POPAR7 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	R6 = *[RAM]:4 SP;
-	R6 = sext(R6[0,20]);
 	SP = SP + 4;
 	build POPAR7;
 }
@@ -672,7 +662,6 @@ POPAR5:						is ctx_count=0 {}
 POPAR5:						is  POPAR6 {build POPAR6;}
 POPAR5:						is ctx_mreg=0x5 & POPAR6 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	R5 = *[RAM]:4 SP;
-	R5 = sext(R5[0,20]);
 	SP = SP + 4;
 	build POPAR6;
 }
@@ -681,7 +670,6 @@ POPAR4:						is ctx_count=0 {}
 POPAR4:						is  POPAR5 {build POPAR5;}
 POPAR4:						is ctx_mreg=0x4 & POPAR5 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	R4 = *[RAM]:4 SP;
-	R4 = sext(R4[0,20]);
 	SP = SP + 4;
 	build POPAR5;
 }
@@ -690,7 +678,6 @@ POPAR3:						is ctx_count=0 {}
 POPAR3:						is  POPAR4 {build POPAR4;}
 POPAR3:						is ctx_mreg=0x3 & POPAR4 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	R3 = *[RAM]:4 SP;
-	R3 = sext(R3[0,20]);
 	SP = SP + 4;
 	build POPAR4;
 }
@@ -707,7 +694,6 @@ POPAR1:						is ctx_count=0 {}
 POPAR1:						is  POPAR2 {build POPAR2;}
 POPAR1:						is ctx_mreg=0x1 & POPAR2 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	SP = *[RAM]:4 SP;
-	SP = sext(SP[0,20]);
 	SP = SP + 4;
 	build POPAR2;
 }
@@ -715,7 +701,6 @@ POPAR1:						is ctx_mreg=0x1 & POPAR2 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 POPAR0:						is  POPAR1 {build POPAR1;}
 POPAR0:						is ctx_mreg=0x0 & POPAR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+1;] {
 	PC = *[RAM]:4 SP;
-	PC = sext(PC[0,20]);
 	SP = SP + 4;
 	build POPAR1;
 	goto [PC];
@@ -850,7 +835,7 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 :ADDA src_8_4, dest_0_4			is ctx_haveext=0 & op16_12_4=0 & insid=0xE & src_8_4 & dest_0_4 {
 	tmpd:$(REG_SIZE) = dest_0_4;
 	tmp:$(REG_SIZE) = src_8_4 + dest_0_4;
-	dest_0_4 = sext(tmp[0,20]);
+	dest_0_4 = tmp;
 	
 	setaddflags(dest_0_4,src_8_4,tmpd);
 }
@@ -858,7 +843,7 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 :ADDA src_8_4, dest_0_4			is ctx_haveext=0 & op16_12_4=0 & insid=0xE & src_8_4 & dest_0_4 & dest_0_4=0x0 {
 	tmpd:$(REG_SIZE) = inst_start + 2;
 	tmp:$(REG_SIZE) = src_8_4 + tmpd;
-	PC = sext(tmp[0,20]);
+	PC = tmp;
 	
 	setaddflags(dest_0_4,src_8_4,tmpd);
 	goto [PC];
@@ -868,7 +853,7 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	tmpd:$(REG_SIZE) = dest_0_4;
 	tmps:$(REG_SIZE) = inst_start + 2;
 	tmp:$(REG_SIZE) = tmps + dest_0_4;
-	dest_0_4 = sext(tmp[0,20]);
+	dest_0_4 = tmp;
 	
 	setaddflags(dest_0_4,tmps,tmpd);
 }
@@ -877,7 +862,7 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	tmpd:$(REG_SIZE) = dest_0_4;
 	tmps:$(REG_SIZE) = sext(Abs20s);
 	tmp:$(REG_SIZE) = tmpd + tmps;
-	dest_0_4 = sext(tmp[0,20]);
+	dest_0_4 = tmp;
 	
 	setaddflags(dest_0_4,tmps,tmpd);
 }
@@ -886,7 +871,7 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	tmpd:$(REG_SIZE) = inst_start + 2;
 	tmps:$(REG_SIZE) = sext(Abs20s);
 	tmp:$(REG_SIZE) = tmpd + tmps;
-	PC = sext(tmp[0,20]);
+	PC = tmp;
 	
 	setaddflags(PC,tmps,tmpd);
 	goto [PC];
@@ -907,35 +892,31 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 
 :MOVA "@"^src_8_4, dest_0_4				is ctx_haveext=0 & op16_12_4=0 & insid=0x0 & src_8_4 & dest_0_4 {
 	dest_0_4 = *[RAM]:$(REG_SIZE) src_8_4;
-	dest_0_4 = sext(dest_0_4[0,20]);
 }
 
 :MOVA "@"^src_8_4^"+", dest_0_4			is ctx_haveext=0 & op16_12_4=0 & insid=0x1 & src_8_4 & dest_0_4 {
 	dest_0_4 = *[RAM]:$(REG_SIZE) src_8_4;
-	dest_0_4 = sext(dest_0_4[0,20]);
 	src_8_4 = src_8_4 + 4;
 }
 
 :MOVA "&"^Abs20, dest_0_4				is ctx_haveext=0 & op16_12_4=0 & insid=0x2 & imm_8_4 & dest_0_4 ; Abs20 [ctx_ctregdest=imm_8_4;] {
 	tmp:$(REG_SIZE) = zext(Abs20);
 	dest_0_4 = *[RAM]:$(REG_SIZE) tmp;
-	dest_0_4 = sext(dest_0_4[0,20]);
 }
 
 :MOVA imms_0_16^"("^src_8_4^")", dest_0_4		is ctx_haveext=0 & op16_12_4=0 & insid=0x3 & src_8_4 & dest_0_4 ; imms_0_16 {
 	tmp:$(REG_SIZE) = src_8_4 + sext(imms_0_16:2);
 	dest_0_4 = *[RAM]:$(REG_SIZE) tmp;
-	dest_0_4 = sext(dest_0_4[0,20]);
 }
 
 :MOVA src_8_4, "&"^Abs20				is ctx_haveext=0 & op16_12_4=0 & insid=0x6 & imm_0_4 & src_8_4 ; Abs20 [ctx_ctregdest=imm_0_4;] {
 	tmp:$(REG_SIZE) = zext(Abs20);
-	*[RAM]:$(REG_SIZE) tmp = src_8_4 & 0xFFFFF;
+	*[RAM]:$(REG_SIZE) tmp = src_8_4;
 }
 
 :MOVA src_8_4, imms_0_16^"("^dest_0_4^")"		is ctx_haveext=0 & op16_12_4=0 & insid=0x7 & src_8_4 & dest_0_4 ; imms_0_16 {
 	tmp:$(REG_SIZE) = dest_0_4 + sext(imms_0_16:2);
-	*[RAM]:$(REG_SIZE) tmp = src_8_4 & 0xFFFFF;
+	*[RAM]:$(REG_SIZE) tmp = src_8_4;
 }
 
 :MOVA "#"^Abs20s, dest_0_4				is ctx_haveext=0 & op16_12_4=0 & insid=0x8 & imm_8_4 & dest_0_4 ; Abs20s [ctx_ctregdest=imm_8_4;] {
@@ -949,7 +930,7 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 :SUBA src_8_4, dest_0_4					is ctx_haveext=0 & op16_12_4=0 & insid=0xF & src_8_4 & dest_0_4 {
 	tmpd:$(REG_SIZE) = dest_0_4;
 	tmp:$(REG_SIZE) = dest_0_4 - src_8_4;
-	dest_0_4 = sext(tmp[0,20]);
+	dest_0_4 = tmp;
 	
 	setsubflags(dest_0_4,src_8_4,tmpd);
 }
@@ -957,7 +938,7 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 :SUBA src_8_4, dest_0_4					is ctx_haveext=0 & op16_12_4=0 & insid=0xF & src_8_4 & dest_0_4 & dest_0_4=0x0 {
 	tmpd:$(REG_SIZE) = inst_start + 2;
 	tmp:$(REG_SIZE) = tmpd - src_8_4;
-	PC = sext(tmp[0,20]);
+	PC = tmp;
 	
 	setsubflags(dest_0_4,src_8_4,tmpd);
 	goto [PC];
@@ -967,7 +948,7 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	tmpd:$(REG_SIZE) = dest_0_4;
 	tmps:$(REG_SIZE) = inst_start + 2;
 	tmp:$(REG_SIZE) = dest_0_4 - tmps;
-	dest_0_4 = sext(tmp[0,20]);
+	dest_0_4 = tmp;
 	
 	setsubflags(dest_0_4,tmps,tmpd);
 }
@@ -976,7 +957,7 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	tmpd:$(REG_SIZE) = dest_0_4;
 	tmps:$(REG_SIZE) = sext(Abs20s);
 	tmp:$(REG_SIZE) = dest_0_4 - tmps;
-	dest_0_4 = sext(tmp[0,20]);
+	dest_0_4 = tmp;
 	
 	setsubflags(dest_0_4,tmps,tmpd);
 }
@@ -985,7 +966,7 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	tmpd:$(REG_SIZE) = inst_start + 2;
 	tmps:$(REG_SIZE) = sext(Abs20s);
 	tmp:$(REG_SIZE) = tmpd - tmps;
-	PC = sext(tmp[0,20]);
+	PC = tmp;
 	
 	setsubflags(PC,tmps,tmpd);
 	goto [PC];
@@ -1006,13 +987,11 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 
 :BRA "@"^src_8_4 					is ctx_haveext=0 & op16_12_4=0 & insid=0x0 & src_8_4 & dest_0_4=0x0 {
 	PC = *[RAM]:$(REG_SIZE) src_8_4;
-	PC = sext(PC[0,20]);
 	goto [PC];
 }
 
 :BRA "@"^src_8_4^"+" 				is ctx_haveext=0 & op16_12_4=0 & insid=0x1 & src_8_4 & dest_0_4=0x0 {
 	PC = *[RAM]:$(REG_SIZE) src_8_4;
-	PC = sext(PC[0,20]);
 	src_8_4 = src_8_4 + 4;
 	goto [PC];
 }
@@ -1020,14 +999,12 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 :BRA "&"^Abs20						is ctx_haveext=0 & op16_12_4=0 & insid=0x2 & imm_8_4 & dest_0_4=0x0; Abs20 [ctx_ctregdest=imm_8_4;] {
 	tmp:$(REG_SIZE) = zext(Abs20);
 	PC = *[RAM]:$(REG_SIZE) tmp;
-	PC = sext(PC[0,20]);
 	goto [PC];
 }
 
 :BRA imms_0_16^"("^src_8_4^")"		is ctx_haveext=0 & op16_12_4=0 & insid=0x3 & src_8_4 & dest_0_4=0x0; imms_0_16 {
 	tmp:$(REG_SIZE) = src_8_4 + sext(imms_0_16:2);
 	PC = *[RAM]:$(REG_SIZE) tmp;
-	PC = sext(PC[0,20]);
 	goto [PC];
 }
 
@@ -1043,7 +1020,6 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 
 :RETA "@"^src_8_4^"+"			is ctx_haveext=0 & op16_12_4=0 & insid=0x1 & src_8_4 & src_8_4=0x1 & dest_0_4=0x0 {
 	PC = *[RAM]:$(REG_SIZE) src_8_4;
-	PC = sext(PC[0,20]);
 	SP = SP + 4;
 	return [PC];
 }
@@ -1055,7 +1031,6 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	tmpd:$(REG_SIZE) = dest_0_4;
 	tmps:$(REG_SIZE) = 2;
 	dest_0_4 = dest_0_4 - 2;
-	dest_0_4 = sext(dest_0_4[0,20]);
 	
 	setsubflags(dest_0_4,tmps,tmpd);
 }
@@ -1064,7 +1039,6 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	tmpd:$(REG_SIZE) = dest_0_4;
 	tmps:$(REG_SIZE) = 2;
 	dest_0_4 = dest_0_4 + 2;
-	dest_0_4 = sext(dest_0_4[0,20]);
 	
 	setaddflags(dest_0_4,tmps,tmpd);
 }
@@ -1096,7 +1070,6 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	*:4 SP = inst_next;
 	tmp:$(REG_SIZE) = dest_0_4 + sext(imms_0_16:2);
 	PC = *[RAM]:$(REG_SIZE) tmp;
-	PC = sext(PC[0,20]);
 	call [PC];
 }
 
@@ -1104,7 +1077,6 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	SP = SP - 0x4;
 	*:4 SP = inst_next;
 	PC = *[RAM]:$(REG_SIZE) dest_0_4;
-	PC = sext(PC[0,20]);
 	call [PC];
 }
 
@@ -1112,7 +1084,6 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	SP = SP - 0x4;
 	*:4 SP = inst_next;
 	PC = *[RAM]:$(REG_SIZE) dest_0_4;
-	PC = sext(PC[0,20]);
 	dest_0_4 = dest_0_4 + 4;
 	call [PC];
 }
@@ -1122,7 +1093,6 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	*:4 SP = inst_next;
 	tmp:$(REG_SIZE) = zext(Abs20);
 	PC = *[RAM]:$(REG_SIZE) tmp;
-	PC = sext(PC[0,20]);
 	call [PC];
 }
 
@@ -1131,7 +1101,6 @@ POPWR0:						is ctx_mreg=0x0 & POPWR1 [ctx_count=ctx_count-1; ctx_mreg=ctx_mreg+
 	*:4 SP = inst_next;
 	tmp:$(REG_SIZE) = inst_start + sext(imms_0_16:2);
 	PC = *[RAM]:$(REG_SIZE) tmp;
-	PC = sext(PC[0,20]);
 	call [PC];
 }
 

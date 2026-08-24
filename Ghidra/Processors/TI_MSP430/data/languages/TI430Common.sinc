@@ -348,9 +348,14 @@ SRC_B_AS: "#-1" 					 is	src16_8_4=0x3 & as=0x3 & bow=0x1  { export 0xff:1; } 	#
 #	DESTINATION (DEST)
 #
 #-----------------------------------------------
-DEST_W_AD: DST16_0_4 		  		 is DST16_0_4 & ad=0x0 & bow=0x0
+@if REG_SIZE == "4"
+DEST_W_AD: DST16_0_4 		  		 is (dest=2 | dest=3 | dest=4 | dest=5 | dest=6 | dest=7 | dest=8 | dest=9 | dest=10 | dest=11 | dest=12 | dest=13 | dest=14 | dest=15) & DST16_0_4 & ad=0x0 & bow=0x0
      {export DST16_0_4;} # Word/Register Direct (Rn):
-DEST_W_AD: DST16_0_4 			 		 is DST16_0_4 & dest_0_4=0 & ad=0x0 & bow=0x0  {DST16_0_4 = inst_next; export DST16_0_4;} # PC register accesses point to next instruction.
+@else
+DEST_W_AD: DST16_0_4 		  		 is (dest=1 | dest=2 | dest=3 | dest=4 | dest=5 | dest=6 | dest=7 | dest=8 | dest=9 | dest=10 | dest=11 | dest=12 | dest=13 | dest=14 | dest=15) & DST16_0_4 & ad=0x0 & bow=0x0
+     {export DST16_0_4;} # Word/Register Direct (Rn):
+@endif
+DEST_W_AD: reg_Direct16_0_4W 			 		 is dest_0_4=0 & reg_Direct16_0_4W & ad=0x0 & bow=0x0  {reg_Direct16_0_4W = inst_next; export reg_Direct16_0_4W;} # PC register accesses point to next instruction.
 
 # Register relative destinations for R1, R4-R15
 DEST_W_AD: indexExtWord16_0_16s^"("^dest_Indexed16_0_4^")" is dest_Indexed16_0_4 & ad=0x1 & bow=0x0 & AMASK ; indexExtWord16_0_16s
@@ -388,9 +393,14 @@ DEST_W_AD: "&"^indexExt2Word16_0_16   is dest=0x2 & ad=0x1 & bow=0x0 & AMASK & a
 #---End of Depend ----#
 
 #-----------------------------------------------
-DEST_B_AD: DST8_0_4 		  			 is DST8_0_4 & dest_Direct_lo & ad=0x0 & bow=0x1
+@if REG_SIZE == "4"
+DEST_B_AD: DST8_0_4 		  			 is (dest=2 | dest=3 | dest=4 | dest=5 | dest=6 | dest=7 | dest=8 | dest=9 | dest=10 | dest=11 | dest=12 | dest=13 | dest=14 | dest=15) & DST8_0_4 & ad=0x0 & bow=0x1
      { export DST8_0_4; }        # Word/Register Direct (Rn):
-DEST_B_AD: DST8_0_4 			 		 is DST8_0_4 & dest_Direct_lo & dest_0_4=0 & ad=0x0 & bow=0x1  {tmp:$(REG_SIZE) = inst_next; DST8_0_4 = tmp:1 & 0xFF; export DST8_0_4;} # PC register accesses point to next instruction
+@else
+DEST_B_AD: DST8_0_4 		  			 is (dest=1 | dest=2 | dest=3 | dest=4 | dest=5 | dest=6 | dest=7 | dest=8 | dest=9 | dest=10 | dest=11 | dest=12 | dest=13 | dest=14 | dest=15) & DST8_0_4 & ad=0x0 & bow=0x1
+     { export DST8_0_4; }        # Word/Register Direct (Rn):
+@endif
+DEST_B_AD: dest_Direct_lo 			 		 is dest_0_4=0 & dest_Direct_lo & ad=0x0 & bow=0x1  {tmp:$(REG_SIZE) = inst_next; dest_Direct_lo = tmp:1 & 0xFF; export dest_Direct_lo;} # PC register accesses point to next instruction
 
 DEST_B_AD: indexExtWord16_0_16s^"("^dest_Indexed16_0_4^")" is dest_Indexed16_0_4 & ad=0x1 & bow=0x1 & AMASK ; indexExtWord16_0_16s
      { tmp:$(REG_SIZE) = (dest_Indexed16_0_4 + indexExtWord16_0_16s) & AMASK; export *:1 tmp;}
@@ -427,16 +437,19 @@ DEST_B_AD: "&"^indexExt2Word16_0_16   is dest=0x2 & ad=0x1 & bow=0x1 & as=0x3 & 
 DirectAddr: "#"^label is indexExtWord16_0_16 [label = indexExtWord16_0_16 & 0xFFFE;] {export *:$(REG_SIZE) label; } # Align value to show and jump to actual target
 
 # Following is only valid for double operand instructions, whose dest uses ad
-tbl_bzero:			is ad=0 & reg_Direct16_0_4 & dest_Direct_lo {ztmp:1 = dest_Direct_lo; reg_Direct16_0_4 = 0; dest_Direct_lo = ztmp; }
+@if REG_SIZE == "4"
+tbl_bzero:			is ad=0 & (dest != 1) & dest_Direct_lo & dest_0_4 {ztmp:1 = dest_Direct_lo; dest_0_4 = 0; dest_Direct_lo = ztmp; }
+tbl_bzero_singleop:			is as=0 & (dest != 1) & dest_Direct_lo & dest_0_4 {ztmp:1 = dest_Direct_lo; dest_0_4 = 0; dest_Direct_lo = ztmp; }
+@else
+tbl_bzero:			is ad=0 & dest_Direct_lo & dest_0_4 {ztmp:1 = dest_Direct_lo; dest_0_4 = 0; dest_Direct_lo = ztmp; }
+tbl_bzero_singleop:			is as=0 & dest_Direct_lo & dest_0_4 {ztmp:1 = dest_Direct_lo; dest_0_4 = 0; dest_Direct_lo = ztmp; }
+@endif
 tbl_bzero:			is epsilon {}
-
-# Following is valid for single operand instructions whose dest uses as
-tbl_bzero_singleop:			is as=0 & reg_Direct16_0_4 & dest_Direct_lo {ztmp:1 = dest_Direct_lo; reg_Direct16_0_4 = 0; dest_Direct_lo = ztmp; }
 tbl_bzero_singleop:			is epsilon {}
 
 
 @if REG_SIZE == "4"
-tbl_wzero:			is ad=0 & reg_Direct16_0_4 & reg_Direct16_0_4W {ztmp:2 = reg_Direct16_0_4W; reg_Direct16_0_4 = 0; reg_Direct16_0_4W = ztmp; }
+tbl_wzero:			is ad=0 & (dest != 1) & dest_Direct16_0_4 & reg_Direct16_0_4W {ztmp:2 = reg_Direct16_0_4W; dest_Direct16_0_4 = 0; reg_Direct16_0_4W = ztmp; }
 @endif
 tbl_wzero:			is epsilon {}
 
@@ -570,6 +583,7 @@ OFFSET_10BIT: offset10 is off16   [offset10 = inst_start + 2 + off16 * 2; ]
 #   ------------------------------------------------------------------------------
 ###################################################################################
 
+
 ###################################################################################
 #
 #	RRC: Rotate right through carry
@@ -692,15 +706,15 @@ OFFSET_10BIT: offset10 is off16   [offset10 = inst_start + 2 + off16 * 2; ]
 #	------------------------------------------------------------------------------
 #	| 0  | 0  | 0  | 1  | 0  | 0  |     100    | B/W |   As    |     register    | 
 :PUSH^".W" REG_W_AS is ctx_haveext=0 & (op16_12_4=0x1 & op16_8_4=0x2 & op16_7_1=0x0 & bow=0x0 & postRegIncrement & AMASK) ... & REG_W_AS {
-	*:2 ((SP - 0x2) & AMASK) = REG_W_AS; # Mask for possible unaligned SP
-	SP = SP - 0x2; # Actual behaviour, in conflict with documentation
+	SP = SP - 0x2;
+	*:2 SP = REG_W_AS;
 	#Status bits are not affected
 	build postRegIncrement;
 }
 
 :PUSH^".B" REG_B_AS is ctx_haveext=0 & (op16_12_4=0x1 & op16_8_4=0x2 & op16_7_1=0x0 & bow=0x1 & postRegIncrement) ... & REG_B_AS {
-	*:1 (SP - 0x2) = REG_B_AS;
-	SP = SP - 0x2; # Actual behaviour, in conflict with documentation
+	SP = SP - 0x2;
+	*:1 SP = REG_B_AS;
 	#Status bits are not affected
 	build postRegIncrement;
 }	
@@ -716,7 +730,7 @@ OFFSET_10BIT: offset10 is off16   [offset10 = inst_start + 2 + off16 * 2; ]
 :CALL REG_W_AS is ctx_haveext=0 & (op16_12_4=0x1 & op16_8_4=0x2 & op16_7_1=0x1 & bow=0x0 & postRegIncrement & AMASK) ... & REG_W_AS {
     PC = zext(REG_W_AS) & 0xFFFFFFFE:$(REG_SIZE); # PC assignment before SP modification (relevant for CALL SP). Behaviour differs from documentation
     SP = SP - 0x2;
-    *:2 (SP & AMASK) = inst_next;
+    *:2 SP = inst_next;
     build postRegIncrement;
     call [PC];
     #Status bits are not affected
@@ -725,7 +739,7 @@ OFFSET_10BIT: offset10 is off16   [offset10 = inst_start + 2 + off16 * 2; ]
 :CALL DirectAddr       is ctx_haveext=0 & (op16_12_4=0x1 & op16_8_4=0x2 & op16_7_1=0x1 & reg16_0_4=0x0 & as=0x3 & bow=0x0 & postRegIncrement & AMASK); DirectAddr {
     PC = &DirectAddr; # PC assignment before SP modification (relevant for CALL SP). Behaviour differs from documentation
     SP = SP - 0x2;
-    *:2 (SP & AMASK) = inst_next;
+    *:2 SP = inst_next;
     build postRegIncrement;
     call DirectAddr;
     #Status bits are not affected
@@ -828,7 +842,7 @@ OFFSET_10BIT: offset10 is off16   [offset10 = inst_start + 2 + off16 * 2; ]
 
 # Pop word from stack
 :POP^".W" DEST_W_AD is ctx_haveext=0 & (op16_12_4=0x4 & bow=0x0 & (ad=0x1 | dest_Direct16_0_4) & as=0x3 & src_Direct16_8_4=0x1 & tbl_wzero & AMASK) ... & DEST_W_AD ... {
-	DEST_W_AD = *:2 (SP & AMASK);
+	DEST_W_AD = *:2 SP;
 	build tbl_wzero;
 	SP = SP + 0x2;
 	#Status bits are not affected
@@ -844,7 +858,7 @@ OFFSET_10BIT: offset10 is off16   [offset10 = inst_start + 2 + off16 * 2; ]
 
 # POP.W SP - increment occurs after read but before write, and is therefore lost
 :POP^".W" DEST_W_AD is ctx_haveext=0 & (op16_12_4=0x4 & bow=0x0 & ad=0x0 & dest_Direct16_0_4 & as=0x3 & src_Direct16_8_4=0x1 & dest_Direct16_0_4=0x1 & tbl_wzero & AMASK) ... & DEST_W_AD ... {
-	DEST_W_AD = *:2 (SP & AMASK); # Unaligned word memory accesses round down
+	DEST_W_AD = *:2 SP; # Unaligned word memory accesses round down
 	build tbl_wzero;
 	#Status bits are not affected
 }
@@ -868,7 +882,7 @@ OFFSET_10BIT: offset10 is off16   [offset10 = inst_start + 2 + off16 * 2; ]
 
 # Return from subroutine
 :RET           is ctx_haveext=0 & op16_12_4=0x4 & bow=0x0 & ad=0x0 & as=0x3 & dest_Direct16_0_4=0x0 & src_Direct16_8_4=0x1 & AMASK {
-	PC = zext(*:2 (SP & AMASK)) & AMASK; # Stack pointer can be misaligned, and subsequent write to PC rounds to alignment
+	PC = zext(*:2 SP); # Stack pointer can be misaligned, and subsequent write to PC rounds to alignment
 	SP = SP + 0x2;
 	return [PC];
 	#Status bits are not affected
@@ -877,6 +891,12 @@ OFFSET_10BIT: offset10 is off16   [offset10 = inst_start + 2 + off16 * 2; ]
 #------------------
 #	SRC Word
 #------------------
+@if REG_SIZE == "4"
+:MOV^".W" SRC_W_AS, "SP" is ctx_haveext=0 & (op16_12_4=0x4 & bow=0x0 & dest=1 & ad=0 & postIncrementStore) ... & SRC_W_AS {
+	SP = zext(SRC_W_AS);
+	build postIncrementStore;
+}
+@endif
 :MOV^".W" SRC_W_AS, DEST_W_AD is ctx_haveext=0 & (op16_12_4=0x4 & bow=0x0 & tbl_wzero & postIncrementStore) ... & SRC_W_AS ... & DEST_W_AD ... {
 	DEST_W_AD = SRC_W_AS;
 	build tbl_wzero;
@@ -907,6 +927,16 @@ OFFSET_10BIT: offset10 is off16   [offset10 = inst_start + 2 + off16 * 2; ]
 # Emulated instructions
 #-----------------------
 # Increment word
+@if REG_SIZE == "4"
+:INC^".W" "SP" is ctx_haveext=0 & (op16_12_4=0x5 & as=0x1 & src_Direct16_8_4=0x3 & bow=0x0 & dest=1 & ad=0 & postIncrementStore) {
+	$(CARRY) = carry(SP_16, 1:2);
+	$(OVERFLOW) = scarry(SP_16, 1:2);
+	SP = SP + 1;
+	$(SIGN) = (SP_16 s< 0x0:2);
+	$(ZERO) = (SP_16 == 0x0:2);
+	build postIncrementStore;
+}
+@endif
 :INC^".W" DEST_W_AD is ctx_haveext=0 & (op16_12_4=0x5 & as=0x1 & src_Direct16_8_4=0x3 & bow=0x0 & tbl_wzero & postIncrementStore) ... & DEST_W_AD ... {
 	# Operation Flags...
 	$(CARRY) = carry(DEST_W_AD,1); 	 	# C Flag
@@ -935,6 +965,16 @@ OFFSET_10BIT: offset10 is off16   [offset10 = inst_start + 2 + off16 * 2; ]
 }
 
 # Double increment word
+@if REG_SIZE == "4"
+:INCD^".W" "SP" is ctx_haveext=0 & (op16_12_4=0x5 & as=0x2 & src_Direct16_8_4=0x3 & bow=0x0 & dest=1 & ad=0 & postIncrementStore) {
+	$(CARRY) = carry(SP_16, 2:2); 	 	# C Flag
+	$(OVERFLOW) = scarry(SP_16, 2:2); 	# V Flag
+	SP = SP + 2;
+	$(SIGN) = (SP_16 s< 0x0:2);			# S Flag
+	$(ZERO) = (SP_16 == 0x0:2);			# Z Flag
+	build postIncrementStore;
+}
+@endif
 :INCD^".W" DEST_W_AD is ctx_haveext=0 & (op16_12_4=0x5 & as=0x2 & src_Direct16_8_4=0x3 & bow=0x0 & tbl_wzero & postIncrementStore) ... & DEST_W_AD ... {
 	# Operation Flags...
 	$(CARRY) = carry(DEST_W_AD,2); 	 	# C Flag
@@ -993,6 +1033,18 @@ OFFSET_10BIT: offset10 is off16   [offset10 = inst_start + 2 + off16 * 2; ]
 #------------------
 #	16 bit SRC Word
 #------------------
+@if REG_SIZE == "4"
+:ADD^".W" SRC_W_AS, "SP" is ctx_haveext=0 & (op16_12_4=0x5 & bow=0x0 & dest=1 & ad=0 & postIncrementStore) ... & SRC_W_AS {
+	tmp_carry:1 = carry(SRC_W_AS, SP_16);
+	tmp_overflow:1 = scarry(SRC_W_AS, SP_16);
+	SP = SP + zext(SRC_W_AS);
+	$(CARRY) = tmp_carry;
+	$(OVERFLOW) = tmp_overflow;
+	$(SIGN) = (SP_16 s< 0x0:2);
+	$(ZERO) = (SP_16 == 0x0:2);
+	build postIncrementStore;
+}
+@endif
 :ADD^".W" SRC_W_AS, DEST_W_AD is ctx_haveext=0 & (op16_12_4=0x5 & bow=0x0 & tbl_wzero & postIncrementStore) ... & SRC_W_AS ... & DEST_W_AD ... {
 	# Operation Flags...
 	tmp_carry:1 = carry(SRC_W_AS, DEST_W_AD); 	 	# C Flag
@@ -1231,6 +1283,16 @@ macro subtractWithCarry(dest, src){
 # Emulated instructions
 #-----------------------
 # Decrement word
+@if REG_SIZE == "4"
+:DEC^".W" "SP" is ctx_haveext=0 & (op16_12_4=0x8 & as=0x1 & src_Direct16_8_4=0x3 & bow=0x0 & dest=1 & ad=0 & postIncrementStore) {
+	$(CARRY) = (0x0:2 != SP_16);
+	$(OVERFLOW) = (0x8000:2 == SP_16);
+	SP = SP - 1;
+	$(SIGN) = (SP_16 s< 0x0:2);
+	$(ZERO) = (SP_16 == 0x0:2);
+	build postIncrementStore;
+}
+@endif
 :DEC^".W" DEST_W_AD is ctx_haveext=0 & (op16_12_4=0x8 & as=0x1 & src_Direct16_8_4=0x3 & bow=0x0 & tbl_wzero & postIncrementStore) ... & DEST_W_AD ... {
 	# Operation Flags...
 	$(CARRY) = (0x0 != DEST_W_AD);			# C Flag
@@ -1259,6 +1321,16 @@ macro subtractWithCarry(dest, src){
 }
 
 # Double decrement word
+@if REG_SIZE == "4"
+:DECD^".W" "SP" is ctx_haveext=0 & (op16_12_4=0x8 & as=0x2 & src_Direct16_8_4=0x3 & bow=0x0 & dest=1 & ad=0 & postIncrementStore) {
+	$(CARRY) = ((0x0:2 != SP_16) && (0x1:2 != SP_16));			# C Flag
+	$(OVERFLOW) = ((0x8000:2 == SP_16) || (0x8001:2 == SP_16));	# V Flag
+	SP = SP - 2;
+	$(SIGN) = (SP_16 s< 0x0:2);			# S Flag
+	$(ZERO) = (SP_16 == 0x0:2);			# Z Flag
+	build postIncrementStore;
+}
+@endif
 :DECD^".W" DEST_W_AD is ctx_haveext=0 & (op16_12_4=0x8 & as=0x2 & src_Direct16_8_4=0x3 & bow=0x0 & tbl_wzero & postIncrementStore) ... & DEST_W_AD ... {
 	# Operation Flags...
 	$(CARRY) = ((0x0 != DEST_W_AD) && (0x1 != DEST_W_AD));			# C Flag
@@ -1289,6 +1361,21 @@ macro subtractWithCarry(dest, src){
 #------------------
 #	16 bit SRC Word
 #------------------
+@if REG_SIZE == "4"
+:SUB^".W" SRC_W_AS, "SP" is ctx_haveext=0 & (op16_12_4=0x8 & bow=0x0 & dest=1 & ad=0 & postIncrementStore) ... & SRC_W_AS {
+	# Operation Flags...
+	tmp_carry:1 = (SRC_W_AS <= SP_16);		# Carry is NOT set if there is a borrow
+	tmp_overflow:1 = sborrow(SP_16, SRC_W_AS);								# V Flag
+	# Operation...
+	SP = SP - zext(SRC_W_AS);		
+	# Result Flags...
+	$(CARRY) = tmp_carry;
+	$(OVERFLOW) = tmp_overflow;
+	$(SIGN) = (SP_16 s< 0x0:2);			# S Flag
+	$(ZERO) = (SP_16 == 0x0:2);			# Z Flag
+	build postIncrementStore;
+}
+@endif
 :SUB^".W" SRC_W_AS, DEST_W_AD is ctx_haveext=0 & (op16_12_4=0x8 & bow=0x0 & tbl_wzero & postIncrementStore) ... & SRC_W_AS ... & DEST_W_AD ... {
 	# Operation Flags...
 	tmp_carry:1 = (SRC_W_AS <= DEST_W_AD);		# Carry is NOT set if there is a borrow

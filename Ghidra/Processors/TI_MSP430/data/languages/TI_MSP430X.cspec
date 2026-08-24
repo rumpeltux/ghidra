@@ -43,7 +43,7 @@
               <register name="R15"/>
             </pentry>
             <pentry maxsize="500" minsize="1" align="2">
-              <addr space="stack" offset="2"/>
+              <addr space="stack" offset="4"/>
             </pentry>
 	</input>
 	<output>
@@ -77,6 +77,7 @@
           <register name="R4"/>
           <register name="R5"/>
           <register name="R6"/>
+          <register name="R7"/>
           <register name="R8"/>
           <register name="R9"/>
           <register name="R10"/>

@@ -43,4 +43,36 @@ public class MSP430XAssemblyTest extends AbstractAssemblyTest {
 		assertOneCompatRestExact("MOV.W #0,0xc(SP)", "81:43:0c:00", "MOV.W #0,0xc(SP)",
 			"MOV.W #0x0,0xc(SP)");
 	}
+
+	@Test
+	public void testAssemble_ADD_W_imm_SP() {
+		assertOneCompatRestExact("ADD.W #0xe,SP", "31:50:0e:00", "ADD.W #0xe,SP",
+			"ADD.W #0x000e,SP");
+	}
+
+	@Test
+	public void testAssemble_SUB_W_imm_SP() {
+		assertOneCompatRestExact("SUB.W #0x14,SP", "31:80:14:00", "SUB.W #0x14,SP",
+			"SUB.W #0x0014,SP");
+	}
+
+	@Test
+	public void testAssemble_INC_W_SP() {
+		assertOneCompatRestExact("INC.W SP", "11:53", "INC.W SP");
+	}
+
+	@Test
+	public void testAssemble_INCD_W_SP() {
+		assertOneCompatRestExact("INCD.W SP", "21:53", "INCD.W SP");
+	}
+
+	@Test
+	public void testAssemble_DEC_W_SP() {
+		assertOneCompatRestExact("DEC.W SP", "11:83", "DEC.W SP");
+	}
+
+	@Test
+	public void testAssemble_DECD_W_SP() {
+		assertOneCompatRestExact("DECD.W SP", "21:83", "DECD.W SP");
+	}
 }
